@@ -1,0 +1,90 @@
+name: Build & Deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: .infrastructure
+
+jobs:
+  verify:
+    name: Typecheck, test, synth
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .infrastructure/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: CDK synth
+        run: npx cdk synth LegacyNurseryStorefront --quiet
+
+  deploy:
+    name: Deploy to AWS
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # The OIDC role trusts only this environment (sub: repo:<owner/repo>:environment:production).
+    environment:
+      name: production
+      url: ${{ steps.outputs.outputs.site_url }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+      SITE_ZONE_NAME: ${{ vars.SITE_ZONE_NAME }}
+      SITE_SUBDOMAIN: ${{ vars.SITE_SUBDOMAIN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .infrastructure/package-lock.json
+
+      - run: npm ci
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: legacy-nursery-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: CDK diff
+        run: npx cdk diff LegacyNurseryStorefront
+
+      - name: CDK deploy
+        run: npx cdk deploy LegacyNurseryStorefront --require-approval never --outputs-file cdk-outputs.json
+
+      - name: Publish outputs
+        id: outputs
+        run: |
+          SITE_URL=$(jq -r '.LegacyNurseryStorefront.SiteUrl' cdk-outputs.json)
+          echo "site_url=$SITE_URL" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Legacy Nursery deployed"
+            echo ""
+            echo "- Site: $SITE_URL"
+            echo "- API: $(jq -r '.LegacyNurseryStorefront.ApiEndpoint' cdk-outputs.json)"
+            echo "- Distribution: $(jq -r '.LegacyNurseryStorefront.DistributionId' cdk-outputs.json)"
+          } >> "$GITHUB_STEP_SUMMARY"

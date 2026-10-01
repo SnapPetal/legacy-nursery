@@ -1,0 +1,5 @@
+node_modules/
+.infrastructure/cdk.out/
+.infrastructure/cdk-outputs.json
+*.log
+.DS_Store

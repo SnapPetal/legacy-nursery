@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Placeholder logo: swap this file for the real Legacy Nursery logo -->
+  <circle cx="32" cy="32" r="30" fill="#4a6b3a"/>
+  <path d="M32 14c-8 0-14 6-14 13 0 6 4 10 9 11v8a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-8c5-1 9-5 9-11 0-7-6-13-14-13z" fill="#f4f6ef" opacity="0.95"/>
+  <path d="M32 14c-2 6-1 12 4 16l-2 16h4l-2-16c5-4 6-10 4-16-2-3-6-3-8 0z" fill="#8fbc6f"/>
+</svg>

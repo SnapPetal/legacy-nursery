@@ -1,0 +1,34 @@
+{
+  "name": "legacy-nursery-infrastructure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AWS CDK infrastructure and serverless commerce API for the Legacy Nursery sample store",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx scripts/dev-server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "synth": "cdk synth",
+    "diff": "cdk diff",
+    "deploy:oidc": "cdk deploy LegacyNurseryGithubOidc",
+    "deploy": "cdk deploy LegacyNurseryStorefront"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.900.0",
+    "@aws-sdk/lib-dynamodb": "^3.900.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.152",
+    "@types/node": "^24.0.0",
+    "aws-cdk": "^2.1143.0",
+    "aws-cdk-lib": "^2.271.0",
+    "constructs": "^10.8.1",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.20.0",
+    "typescript": "^7.0.2"
+  }
+}

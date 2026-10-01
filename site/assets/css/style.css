@@ -1,0 +1,211 @@
+/* Legacy Nursery — theme via CSS variables.
+   Switch themes by setting data-theme on <html> (see store.js). */
+
+:root, [data-theme="sage"] {
+  --ln-bg: #f4f6ef;
+  --ln-surface: #ffffff;
+  --ln-ink: #22301c;
+  --ln-muted: #5f6b58;
+  --ln-accent: #4a6b3a;
+  --ln-accent-ink: #ffffff;
+  --ln-accent-soft: #e3ecdb;
+  --ln-nav: #ffffffee;
+}
+
+[data-theme="dusk"] {
+  --ln-bg: #171923;
+  --ln-surface: #212433;
+  --ln-ink: #e8e9f2;
+  --ln-muted: #a4a7bd;
+  --ln-accent: #7a7ec9;
+  --ln-accent-ink: #10121c;
+  --ln-accent-soft: #2c3049;
+  --ln-nav: #212433ee;
+}
+
+[data-theme="clay"] {
+  --ln-bg: #f7ede4;
+  --ln-surface: #ffffff;
+  --ln-ink: #3a241a;
+  --ln-muted: #7a5c4a;
+  --ln-accent: #b0603f;
+  --ln-accent-ink: #ffffff;
+  --ln-accent-soft: #f3ddcd;
+  --ln-nav: #ffffffee;
+}
+
+[data-theme="dusk"] { color-scheme: dark; }
+
+/* Point Bootstrap's variables at the active theme so its components follow it. */
+:root, [data-theme] {
+  --bs-body-bg: var(--ln-bg);
+  --bs-body-color: var(--ln-ink);
+  --bs-emphasis-color: var(--ln-ink);
+  --bs-heading-color: var(--ln-ink);
+  --bs-secondary-color: var(--ln-muted);
+  --bs-border-color: color-mix(in srgb, var(--ln-ink) 12%, transparent);
+}
+.card {
+  --bs-card-bg: var(--ln-surface);
+  --bs-card-color: var(--ln-ink);
+}
+.table {
+  --bs-table-bg: var(--ln-surface);
+  --bs-table-color: var(--ln-ink);
+  --bs-table-border-color: color-mix(in srgb, var(--ln-ink) 10%, transparent);
+}
+.dropdown-menu {
+  --bs-dropdown-bg: var(--ln-surface);
+  --bs-dropdown-color: var(--ln-ink);
+  --bs-dropdown-link-color: var(--ln-ink);
+  --bs-dropdown-link-hover-bg: var(--ln-accent-soft);
+  --bs-dropdown-link-hover-color: var(--ln-ink);
+}
+
+body {
+  background: var(--ln-bg);
+  color: var(--ln-ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+[x-cloak] { display: none !important; }
+
+/* Nav */
+.site-nav {
+  background: var(--ln-nav);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid color-mix(in srgb, var(--ln-ink) 8%, transparent);
+}
+.brand-text {
+  font-weight: 700;
+  color: var(--ln-ink);
+  letter-spacing: 0.01em;
+}
+.cart-badge {
+  background: var(--ln-accent);
+  color: var(--ln-accent-ink);
+  transform: translateY(-6px);
+}
+.nav-link { color: var(--ln-muted); }
+.nav-link:hover, .nav-link:focus { color: var(--ln-ink); }
+.theme-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid color-mix(in srgb, var(--ln-ink) 20%, transparent);
+}
+
+/* Hero */
+.hero {
+  padding: 4rem 0 3rem;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, var(--ln-accent-soft), transparent),
+    var(--ln-bg);
+}
+.hero-img { max-width: 320px; }
+.accent-text { color: var(--ln-accent); }
+
+/* Buttons */
+.btn-primary {
+  background: var(--ln-accent);
+  border-color: var(--ln-accent);
+  color: var(--ln-accent-ink);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background: color-mix(in srgb, var(--ln-accent) 85%, var(--ln-ink));
+  border-color: color-mix(in srgb, var(--ln-accent) 85%, var(--ln-ink));
+  color: var(--ln-accent-ink);
+}
+.btn-outline-primary {
+  border-color: var(--ln-accent);
+  color: var(--ln-accent);
+}
+.btn-outline-primary:hover {
+  background: var(--ln-accent);
+  color: var(--ln-accent-ink);
+}
+
+/* Filter chips */
+.chip {
+  border: 1px solid color-mix(in srgb, var(--ln-ink) 15%, transparent);
+  background: var(--ln-surface);
+  color: var(--ln-muted);
+  border-radius: 999px;
+  padding: 0.3rem 1rem;
+  font-size: 0.9rem;
+  margin-left: 0.35rem;
+}
+.chip:hover { color: var(--ln-ink); }
+.chip-active {
+  background: var(--ln-accent);
+  border-color: var(--ln-accent);
+  color: var(--ln-accent-ink);
+}
+
+/* Product cards */
+.product-card {
+  background: var(--ln-surface);
+  border: 1px solid color-mix(in srgb, var(--ln-ink) 8%, transparent);
+  border-radius: 1rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--ln-ink) 12%, transparent);
+}
+.product-card .card-img-top { height: 180px; object-fit: contain; }
+.product-card .btn-primary { border-radius: 999px; }
+
+/* Features */
+.features {
+  background: var(--ln-accent-soft);
+}
+.feature-card {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 0.75rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.75rem;
+  background: var(--ln-surface);
+  border-radius: 1rem;
+  box-shadow: 0 0.25rem 0.75rem color-mix(in srgb, var(--ln-ink) 10%, transparent);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid color-mix(in srgb, var(--ln-ink) 8%, transparent);
+  color: var(--ln-muted);
+}
+
+/* Cart page */
+.cart-table img { width: 64px; height: 64px; object-fit: contain; }
+.cart-summary {
+  background: var(--ln-surface);
+  border: 1px solid color-mix(in srgb, var(--ln-ink) 8%, transparent);
+  border-radius: 1rem;
+}
+.qty-input { max-width: 5rem; }
+
+/* Toast */
+.toast {
+  background: var(--ln-ink);
+  color: var(--ln-bg);
+}
+
+/* Forms */
+.form-control, .form-select {
+  background: var(--ln-surface);
+  border-color: color-mix(in srgb, var(--ln-ink) 15%, transparent);
+  color: var(--ln-ink);
+}
+.form-control:focus, .form-select:focus {
+  background: var(--ln-surface);
+  color: var(--ln-ink);
+  border-color: var(--ln-accent);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--ln-accent) 25%, transparent);
+}
+.form-label, .form-text { color: var(--ln-muted); }
