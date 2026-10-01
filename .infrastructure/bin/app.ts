@@ -13,17 +13,22 @@ const env: cdk.Environment = {
   region: process.env.CDK_DEFAULT_REGION ?? 'us-east-1',
 };
 
-const tags = { Project: 'legacy-nursery' };
+const tags = { Project: 'LegacyNursery', Environment: 'Production', ManagedBy: 'CDK' };
 
 // One-time bootstrap for GitHub Actions. Deploy locally with admin credentials:
-//   npx cdk deploy LegacyNurseryGithubOidc -c githubRepo=owner/repo
+//   npx cdk deploy LegacyNurseryGithubOidc
+// Defaults (cdk.json context) target SnapPetal/legacy-nursery and the account's
+// existing GitHub OIDC provider.
 const githubRepo = setting('githubRepo', 'GITHUB_REPOSITORY');
 if (githubRepo) {
+  const ownerId = setting('githubOwnerId', 'GITHUB_REPOSITORY_OWNER_ID');
+  const repoId = setting('githubRepoId', 'GITHUB_REPOSITORY_ID');
   new GithubOidcStack(app, 'LegacyNurseryGithubOidc', {
     env,
     tags,
     terminationProtection: true,
     repository: githubRepo,
+    repositoryIds: ownerId && repoId ? { ownerId: String(ownerId), repoId: String(repoId) } : undefined,
     environment: setting('githubEnvironment', 'GITHUB_DEPLOY_ENVIRONMENT') ?? 'production',
     existingProviderArn: setting('githubOidcProviderArn', 'GITHUB_OIDC_PROVIDER_ARN'),
     cdkQualifier: setting('cdkQualifier', 'CDK_QUALIFIER'),

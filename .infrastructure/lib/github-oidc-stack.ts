@@ -14,6 +14,13 @@ export interface GithubOidcStackProps extends cdk.StackProps {
    */
   readonly environment: string;
   /**
+   * Numeric owner and repository IDs. Repos with immutable subject claims send
+   * `repo:<owner>@<ownerId>/<repo>@<repoId>:...`, which survives renames.
+   */
+  readonly repositoryIds?: { readonly ownerId: string; readonly repoId: string };
+  /** Default: GitHubActionsLegacyNurseryDeploy */
+  readonly roleName?: string;
+  /**
    * ARN of an existing GitHub OIDC provider. An AWS account can only hold one
    * provider per URL, so pass this if another stack already created it.
    */
@@ -44,17 +51,26 @@ export class GithubOidcStack extends cdk.Stack {
         clientIds: ['sts.amazonaws.com'],
       }).oidcProviderArn;
 
+    const subjects = [`repo:${props.repository}:environment:${props.environment}`];
+    if (props.repositoryIds) {
+      const [owner, repo] = props.repository.split('/');
+      const { ownerId, repoId } = props.repositoryIds;
+      subjects.push(`repo:${owner}@${ownerId}/${repo}@${repoId}:environment:${props.environment}`);
+    }
+
     this.deployRole = new iam.Role(this, 'GithubDeployRole', {
-      roleName: 'legacy-nursery-github-deploy',
+      roleName: props.roleName ?? 'GitHubActionsLegacyNurseryDeploy',
       description: `GitHub Actions deploy role for ${props.repository} (${props.environment})`,
       maxSessionDuration: cdk.Duration.hours(1),
       assumedBy: new iam.WebIdentityPrincipal(providerArn, {
         StringEquals: {
           [`${GITHUB_OIDC_HOST}:aud`]: 'sts.amazonaws.com',
-          [`${GITHUB_OIDC_HOST}:sub`]: `repo:${props.repository}:environment:${props.environment}`,
+          [`${GITHUB_OIDC_HOST}:sub`]: subjects.length === 1 ? subjects[0] : subjects,
         },
       }),
     });
+    cdk.Tags.of(this.deployRole).add('Repository', props.repository);
+    cdk.Tags.of(this.deployRole).add('Purpose', 'github-actions-cdk-deploy');
 
     // CDK deploys by assuming the bootstrap roles (deploy, file-publishing,
     // lookup). The GitHub role only needs to be able to assume those.

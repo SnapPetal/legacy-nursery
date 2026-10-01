@@ -58,6 +58,31 @@ describe('GithubOidcStack', () => {
     });
   });
 
+  it('also trusts the immutable (ID-based) subject when IDs are given', () => {
+    const s = new GithubOidcStack(new cdk.App(), 'OidcIds', {
+      env,
+      repository: 'acme/legacy-nursery',
+      environment: 'production',
+      repositoryIds: { ownerId: '42', repoId: '1001' },
+    });
+    Template.fromStack(s).hasResourceProperties('AWS::IAM::Role', {
+      AssumeRolePolicyDocument: {
+        Statement: [
+          Match.objectLike({
+            Condition: {
+              StringEquals: Match.objectLike({
+                'token.actions.githubusercontent.com:sub': [
+                  'repo:acme/legacy-nursery:environment:production',
+                  'repo:acme@42/legacy-nursery@1001:environment:production',
+                ],
+              }),
+            },
+          }),
+        ],
+      },
+    });
+  });
+
   it('reuses an existing provider when given', () => {
     const s = new GithubOidcStack(new cdk.App(), 'Oidc2', {
       env,
