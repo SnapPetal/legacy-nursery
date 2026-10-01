@@ -39,8 +39,7 @@ jobs:
   deploy:
     name: Deploy to AWS
     needs: verify
-    # Skipped until the one-time LegacyNurseryGithubOidc stack is deployed and AWS_DEPLOY_ROLE_ARN is set.
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # The OIDC role trusts only this environment (sub: repo:<owner/repo>:environment:production).
     environment:
@@ -67,7 +66,7 @@ jobs:
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
           role-session-name: legacy-nursery-${{ github.run_id }}
           aws-region: ${{ env.AWS_REGION }}
 

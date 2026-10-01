@@ -85,7 +85,7 @@ export class GithubOidcStack extends cdk.Stack {
 
     new cdk.CfnOutput(this, 'GithubDeployRoleArn', {
       value: this.deployRole.roleArn,
-      description: 'Set as the AWS_DEPLOY_ROLE_ARN variable on the GitHub repository',
+      description: 'Set as the AWS_ROLE_TO_ASSUME secret on the GitHub production environment',
     });
   }
 }
