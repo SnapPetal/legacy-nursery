@@ -22,9 +22,9 @@ jobs:
     name: Typecheck, test, synth
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -39,7 +39,8 @@ jobs:
   deploy:
     name: Deploy to AWS
     needs: verify
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Skipped until the one-time LegacyNurseryGithubOidc stack is deployed and AWS_DEPLOY_ROLE_ARN is set.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE_ARN != ''
     runs-on: ubuntu-latest
     # The OIDC role trusts only this environment (sub: repo:<owner/repo>:environment:production).
     environment:
@@ -53,9 +54,9 @@ jobs:
       SITE_ZONE_NAME: ${{ vars.SITE_ZONE_NAME }}
       SITE_SUBDOMAIN: ${{ vars.SITE_SUBDOMAIN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -64,7 +65,7 @@ jobs:
       - run: npm ci
 
       - name: Configure AWS credentials (OIDC)
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           role-session-name: legacy-nursery-${{ github.run_id }}
