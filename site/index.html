@@ -11,50 +11,41 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#1F5A2C">
-  <!-- Bootstrap 5 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Theme -->
   <link rel="stylesheet" href="assets/css/style.css">
-  <!-- HTMX -->
   <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
-  <!-- Alpine.js -->
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js" defer></script>
-  <!-- Store -->
   <script src="assets/js/store.js"></script>
 </head>
 <body x-data>
 
-  <!-- Navbar -->
   <nav class="navbar navbar-expand-lg sticky-top site-nav">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center" href="index.html">
         <img class="brand-wordmark brand-wordmark-color" src="assets/img/logo-wordmark.svg" width="224" height="40" alt="Legacy Nursery">
         <img class="brand-wordmark brand-wordmark-white" src="assets/img/logo-wordmark-white.svg" width="224" height="40" alt="Legacy Nursery">
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-label="Open menu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navMain">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.html">Shop</a>
-          </li>
+          <li class="nav-item"><a class="nav-link" href="index.html#catalog">Shop</a></li>
           <li class="nav-item">
             <a class="nav-link" href="cart.html">
               Cart
-              <span class="badge rounded-pill cart-badge" x-show="$store.cart.count() > 0"
-                    x-text="$store.cart.count()" x-cloak></span>
+              <span class="badge rounded-pill cart-badge" x-show="$store.cart.count() > 0" x-text="$store.cart.count()" x-cloak></span>
             </a>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-              Theme
-            </a>
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Theme</a>
             <ul class="dropdown-menu dropdown-menu-end">
               <template x-for="(t, key) in $store.ui.themes" :key="key">
                 <li>
-                  <button class="dropdown-item d-flex align-items-center gap-2"
-                          x-on:click="$store.ui.setTheme(key)">
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" x-on:click="$store.ui.setTheme(key)">
                     <span class="theme-dot" :style="`background:${t.dot}`"></span>
                     <span x-text="t.label"></span>
                     <span x-show="$store.ui.theme === key">✓</span>
@@ -68,99 +59,154 @@
     </div>
   </nav>
 
-  <!-- Hero -->
-  <header class="hero">
+  <header class="hero-wrap">
     <div class="container">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-6">
-          <h1 class="display-5 fw-bold">Plants that make <span class="accent-text">a house a home</span></h1>
-          <p class="lead text-body-secondary">Hand-picked greenery from our family nursery. Healthy plants, honest prices, delivered to your door.</p>
-          <a href="#catalog" class="btn btn-primary btn-lg">Browse plants</a>
-        </div>
-        <div class="col-lg-6 text-center d-none d-lg-block">
-          <img src="assets/img/hero-plants.svg" alt="Illustration of houseplants" class="hero-img">
+      <div class="hero-panel">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <h1>Plants That Make a House a Home</h1>
+            <p class="lead">Hand-picked houseplants from our family greenhouse, potted up and packed so they arrive as proud as they left.</p>
+            <a href="#catalog" class="btn btn-primary btn-lg">Shop plants</a>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img class="hero-art" src="assets/img/hero-plants.svg" alt="Several houseplants in terracotta pots">
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Catalog: loaded via HTMX -->
-  <main class="container py-5" id="catalog">
-    <div class="d-flex justify-content-between align-items-end mb-4">
-      <div>
-        <h2 class="mb-1">Our plants</h2>
-        <p class="text-body-secondary">Live catalog from the commerce API, swapped in by HTMX.</p>
-      </div>
-      <div class="filter-chips" id="categoryFilters" hx-target="#product-grid" hx-swap="innerHTML">
-        <button class="chip chip-active" hx-get="/api/products?category=all">All</button>
-        <button class="chip" hx-get="/api/products?category=low-light">Low light</button>
-        <button class="chip" hx-get="/api/products?category=statement">Statement</button>
-      </div>
+  <main class="container catalog" id="catalog">
+    <h2>Our Plants</h2>
+    <p class="catalog-intro">A live greenhouse list. Filter by the light you have, the pets you love, or how often you actually remember the watering can.</p>
+
+    <div class="chip-row mt-3" id="categoryFilters">
+      <button class="chip chip-active" type="button" hx-get="/api/products?category=all&amp;page=1" hx-target="#product-grid" hx-swap="innerHTML">All</button>
+      <button class="chip" type="button" hx-get="/api/products?category=low-light&amp;page=1" hx-target="#product-grid" hx-swap="innerHTML">Low light</button>
+      <button class="chip" type="button" hx-get="/api/products?category=pet-friendly&amp;page=1" hx-target="#product-grid" hx-swap="innerHTML">Pet friendly</button>
+      <button class="chip" type="button" hx-get="/api/products?category=easy-care&amp;page=1" hx-target="#product-grid" hx-swap="innerHTML">Easy care</button>
+      <button class="chip" type="button" hx-get="/api/products?category=statement&amp;page=1" hx-target="#product-grid" hx-swap="innerHTML">Statement</button>
     </div>
-    <div id="product-grid" hx-get="/api/products?category=all" hx-trigger="load" hx-swap="innerHTML">
-      <div class="text-center py-5">
-        <div class="spinner-border text-success" role="status"></div>
-        <p class="mt-2 text-body-secondary">Loading plants…</p>
+
+    <form id="finder" class="finder" hx-get="/api/products" hx-target="#product-grid" hx-swap="innerHTML">
+      <input type="hidden" name="category" value="all">
+      <input type="hidden" name="page" value="1">
+      <h3>Find your plant</h3>
+      <p class="finder-lead">Three questions. No wrong answers, only better windowsills.</p>
+      <div class="finder-grid">
+        <fieldset>
+          <legend>How bright is the spot?</legend>
+          <label><input type="radio" name="light" value="low"> Dim corner</label>
+          <label><input type="radio" name="light" value="medium"> A few feet from a window</label>
+          <label><input type="radio" name="light" value="bright"> Bright, maybe a little sun</label>
+        </fieldset>
+        <fieldset>
+          <legend>Any cats or dogs?</legend>
+          <label><input type="radio" name="pets" value="safe"> Yes — only pet-safe plants</label>
+          <label><input type="radio" name="pets" value=""> No pets here</label>
+        </fieldset>
+        <fieldset>
+          <legend>Be honest about watering</legend>
+          <label><input type="radio" name="care" value="forgetful"> I forget for weeks</label>
+          <label><input type="radio" name="care" value="weekly"> Most weeks, more or less</label>
+          <label><input type="radio" name="care" value="any"> I never miss a drink</label>
+        </fieldset>
       </div>
+      <div class="finder-actions">
+        <button class="btn btn-primary" type="submit">Show my plants</button>
+        <button class="btn btn-tertiary" type="button" id="finder-reset">Start over</button>
+      </div>
+    </form>
+
+    <div id="product-grid" hx-get="/api/products?category=all&amp;page=1" hx-trigger="load" hx-swap="innerHTML">
+      <p class="catalog-count">Loading plants…</p>
     </div>
   </main>
 
-  <!-- Features -->
-  <section class="features py-5">
+  <section class="why">
     <div class="container">
-      <div class="row g-4 text-center">
+      <h2>Why Legacy Nursery?</h2>
+      <div class="row g-4">
         <div class="col-md-4">
-          <div class="feature-card">🌱</div>
-          <h5>Grower direct</h5>
-          <p class="text-body-secondary">From our greenhouse to your doorstep in days.</p>
+          <div class="why-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21C12 21 5 15 5 10a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><path d="M12 10c2-4 6-5 6-5-1 4-2 6-6 8-4-2-5-4-6-8 0 0 4 1 6 5z"/></svg>
+          </div>
+          <h3>Grower direct</h3>
+          <p>From our greenhouse to your doorstep in a few days, not a warehouse detour.</p>
         </div>
         <div class="col-md-4">
-          <div class="feature-card">📦</div>
-          <h5>Careful shipping</h5>
-          <p class="text-body-secondary">Plants packed to arrive happy and healthy.</p>
+          <div class="why-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M3 8v8l9 4 9-4V8"/><path d="M12 12v8"/></svg>
+          </div>
+          <h3>Careful shipping</h3>
+          <p>Packed so the leaves arrive as proud as they left. Free shipping over $50.</p>
         </div>
         <div class="col-md-4">
-          <div class="feature-card">💚</div>
-          <h5>30-day guarantee</h5>
-          <p class="text-body-secondary">If it doesn't thrive, we replace it free. Free shipping over $50.</p>
+          <div class="why-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z"/></svg>
+          </div>
+          <h3>30-day guarantee</h3>
+          <p>If it doesn't settle in, we replace it. No lecture, no dried-out excuses.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="site-footer py-4 mt-auto">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>© 2026 Legacy Nursery. Sample store for design review.</span>
-      <span class="text-body-secondary">CloudFront · Lambda · DynamoDB · HTMX · Alpine.js</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img class="footer-logo" src="assets/img/logo-wordmark-white.svg" alt="Legacy Nursery" width="180" height="32">
+      <p>© 2026 Legacy Nursery. Sample store for design review.</p>
+      <p class="footer-meta">CloudFront · Lambda · DynamoDB · HTMX · Alpine.js</p>
     </div>
   </footer>
 
-  <!-- Toast for add-to-cart -->
+  <dialog id="plant-dialog" class="plant-dialog" aria-label="Plant details">
+    <div id="plant-detail"></div>
+  </dialog>
+
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div class="toast align-items-center border-0" x-data="{ show: false }"
-         x-show="show" x-cloak x-init="$watch('$store.cart.lastAdded', v => { if (v) { show = true; setTimeout(() => show = false, 2200) } })">
-      <div class="d-flex">
-        <div class="toast-body">Added to cart 🌿</div>
-        <button type="button" class="btn-close me-2 m-auto" x-on:click="show = false"></button>
+    <div class="ln-toast" role="status" x-data="{ show: false, name: '' }"
+         x-show="show" x-cloak
+         x-transition:enter-start="toast-start" x-transition:enter-end="toast-end"
+         x-transition:leave-start="toast-end" x-transition:leave-end="toast-start"
+         x-init="$watch('$store.cart.lastAdded', v => { if (!v) return; name = v.name; show = true; clearTimeout($el._hide); $el._hide = setTimeout(() => { show = false }, 3400) })">
+      <div class="toast-body">
+        <span><strong x-text="name"></strong> added to cart</span>
+        <a href="cart.html">View cart</a>
       </div>
     </div>
   </div>
 
-  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // Keep filter chips visually in sync
     document.addEventListener('click', function (e) {
       var chip = e.target.closest('.chip');
       if (!chip) return;
       chip.parentElement.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('chip-active'); });
       chip.classList.add('chip-active');
+      var finder = document.getElementById('finder');
+      if (finder) finder.reset();
+    });
+    document.getElementById('finder').addEventListener('submit', function () {
+      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('chip-active'); });
+    });
+    document.getElementById('finder-reset').addEventListener('click', function () {
+      var finder = document.getElementById('finder');
+      finder.reset();
+      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('chip-active'); });
+      document.querySelector('.chip').classList.add('chip-active');
+      htmx.ajax('GET', '/api/products?category=all&page=1', { target: '#product-grid', swap: 'innerHTML' });
+    });
+    var dialog = document.getElementById('plant-dialog');
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
     });
     ['htmx:responseError', 'htmx:sendError'].forEach(function (evt) {
-      document.addEventListener(evt, function () {
-        document.getElementById('product-grid').innerHTML =
-          '<p class="text-center py-5 text-body-secondary">We couldn\u2019t load the catalog. Please refresh to try again.</p>';
+      document.addEventListener(evt, function (e) {
+        if (e.detail && e.detail.target && e.detail.target.id === 'product-grid') {
+          document.getElementById('product-grid').innerHTML =
+            '<p class="catalog-empty">We couldn’t load the catalog. Please refresh to try again.</p>';
+        }
       });
     });
   </script>

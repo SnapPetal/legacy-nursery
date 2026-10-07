@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280">
+  <rect width="280" height="280" rx="32" fill="#F4F8F2"/>
+  <g transform="translate(140 188)">
+    
+    <g>
+      <g transform="rotate(-70)">
+          <path d="M0 4 C-10 -20.7 -7 -46 0 -54 C8 -46 11 -18.400000000000002 0 4Z" fill="#3F7D38"/>
+          <path d="M-6 -32.199999999999996 l-3 -2 M6 -25.3 l3 -2 M-5 -18.400000000000002 l-3 0" stroke="#E4EFD9" stroke-width="1.4" fill="none" opacity="0.7"/>
+        </g><g transform="rotate(-48)">
+          <path d="M0 4 C-10 -27 -7 -60 0 -68 C8 -60 11 -24 0 4Z" fill="#6EA356"/>
+          <path d="M-6 -42 l-3 -2 M6 -33 l3 -2 M-5 -24 l-3 0" stroke="#E4EFD9" stroke-width="1.4" fill="none" opacity="0.7"/>
+        </g><g transform="rotate(-28)">
+          <path d="M0 4 C-10 -33.300000000000004 -7 -74 0 -82 C8 -74 11 -29.6 0 4Z" fill="#3F7D38"/>
+          <path d="M-6 -51.8 l-3 -2 M6 -40.7 l3 -2 M-5 -29.6 l-3 0" stroke="#E4EFD9" stroke-width="1.4" fill="none" opacity="0.7"/>
+        </g><g transform="rotate(-8)">
+          <path d="M0 4 C-10 -20.7 -7 -46 0 -54 C8 -46 11 -18.400000000000002 0 4Z" fill="#6EA356"/>
+          <path d="M-6 -32.199999999999996 l-3 -2 M6 -25.3 l3 -2 M-5 -18.400000000000002 l-3 0" stroke="#E4EFD9" stroke-width="1.4" fill="none" opacity="0.7"/>
+        </g><g transform="rotate(12)">
+          <path d="M0 4 C-10 -27 -7 -60 0 -68 C8 -60 11 -24 0 4Z" fill="#3F7D38"/>
+          <path d="M-6 -42 l-3 -2 M6 -33 l3 -2 M-5 -24 l-3 0" stroke="#E4EFD9" stroke-width="1.4" fill="none" opacity="0.7"/>
+        </g><g transform="rotate(32)">
+          <path d="M0 4 C-10 -33.300000000000004 -7 -74 0 -82 C8 -74 11 -29.6 0 4Z" fill="#6EA356"/>
+          <path d="M-6 -51.8 l-3 -2 M6 -40.7 l3 -2 M-5 -29.6 l-3 0" stroke="#E4EFD9" stroke-width="1.4" fill="none" opacity="0.7"/>
+        </g><g transform="rotate(54)">
+          <path d="M0 4 C-10 -20.7 -7 -46 0 -54 C8 -46 11 -18.400000000000002 0 4Z" fill="#3F7D38"/>
+          <path d="M-6 -32.199999999999996 l-3 -2 M6 -25.3 l3 -2 M-5 -18.400000000000002 l-3 0" stroke="#E4EFD9" stroke-width="1.4" fill="none" opacity="0.7"/>
+        </g>
+    </g>
+  
+    
+  <ellipse cx="0" cy="8" rx="58" ry="14" fill="#8C4528"/>
+  <path d="M-50 10 C-48 40 -40 78 -22 86 H22 C40 78 48 40 50 10 Z" fill="#C46A42"/>
+  <path d="M-42 18 C-40 44 -34 70 -18 76 H18 C34 70 40 44 42 18 Z" fill="#E0AB88" opacity="0.32"/>
+  <ellipse cx="0" cy="10" rx="42" ry="10" fill="#6E341C"/>
+  <ellipse cx="0" cy="13" rx="33" ry="6" fill="#35180E" opacity="0.4"/>
+  <path d="M-28 36 C-10 30 8 42 24 34" fill="none" stroke="#F3D2B8" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+
+  </g>
+</svg>

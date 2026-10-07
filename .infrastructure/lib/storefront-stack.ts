@@ -16,7 +16,7 @@ import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
 import * as cr from 'aws-cdk-lib/custom-resources';
 import { Construct } from 'constructs';
-import { CATALOG_SEED } from '../lambda/shared/catalog-seed';
+import { CATALOG_SEED, productDynamoItem } from '../lambda/shared/catalog-seed';
 
 const SITE_DIR = path.join(__dirname, '..', '..', 'site');
 const LAMBDA_DIR = path.join(__dirname, '..', 'lambda');
@@ -85,6 +85,7 @@ export class StorefrontStack extends cdk.Stack {
     const catalogIntegration = new HttpLambdaIntegration('CatalogIntegration', catalogFn);
     const ordersIntegration = new HttpLambdaIntegration('OrdersIntegration', ordersFn);
     api.addRoutes({ path: '/api/products', methods: [apigw.HttpMethod.GET], integration: catalogIntegration });
+    api.addRoutes({ path: '/api/products/{id}', methods: [apigw.HttpMethod.GET], integration: catalogIntegration });
     api.addRoutes({ path: '/api/orders', methods: [apigw.HttpMethod.POST], integration: ordersIntegration });
     api.addRoutes({ path: '/api/orders/{id}', methods: [apigw.HttpMethod.GET], integration: ordersIntegration });
 
@@ -125,11 +126,11 @@ export class StorefrontStack extends cdk.Stack {
     });
 
     const catalogCachePolicy = new cloudfront.CachePolicy(this, 'CatalogCachePolicy', {
-      comment: 'Edge-cache catalog fragments per category and response format',
+      comment: 'Edge-cache catalog fragments per filter, page, and response format',
       defaultTtl: cdk.Duration.seconds(60),
       minTtl: cdk.Duration.seconds(0),
       maxTtl: cdk.Duration.minutes(5),
-      queryStringBehavior: cloudfront.CacheQueryStringBehavior.allowList('category'),
+      queryStringBehavior: cloudfront.CacheQueryStringBehavior.allowList('category', 'page', 'light', 'pets', 'care'),
       headerBehavior: cloudfront.CacheHeaderBehavior.allowList('HX-Request'),
       enableAcceptEncodingGzip: true,
       enableAcceptEncodingBrotli: true,
@@ -221,18 +222,7 @@ export class StorefrontStack extends cdk.Stack {
   /** Upserts the seed catalog; re-runs only when the seed data changes. */
   private seedCatalog(table: dynamodb.ITableV2) {
     const putRequests = CATALOG_SEED.map((p) => ({
-      PutRequest: {
-        Item: {
-          pk: { S: 'CATALOG' },
-          sk: { S: `PRODUCT#${p.id}` },
-          id: { S: p.id },
-          name: { S: p.name },
-          description: { S: p.description },
-          priceCents: { N: String(p.priceCents) },
-          category: { S: p.category },
-          image: { S: p.image },
-        },
-      },
+      PutRequest: { Item: productDynamoItem(p) },
     }));
     if (putRequests.length > 25) {
       throw new Error('BatchWriteItem accepts at most 25 items; split the catalog seed.');
