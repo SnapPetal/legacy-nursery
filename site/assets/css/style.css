@@ -78,11 +78,15 @@ body {
   backdrop-filter: blur(8px);
   border-bottom: 1px solid color-mix(in srgb, var(--ln-ink) 8%, transparent);
 }
-.brand-text {
-  font-weight: 700;
-  color: var(--ln-ink);
-  letter-spacing: 0.01em;
+/* Wordmark fits the nav. Dusk is the only dark bar, so it uses the white lockup. */
+.brand-wordmark {
+  display: block;
+  height: auto;
+  width: min(14rem, calc(100vw - 8rem));
 }
+.brand-wordmark-white { display: none; }
+[data-theme="dusk"] .brand-wordmark-color { display: none; }
+[data-theme="dusk"] .brand-wordmark-white { display: block; }
 .cart-badge {
   background: var(--ln-accent);
   color: var(--ln-accent-ink);
