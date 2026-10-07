@@ -1,13 +1,30 @@
-export type Category = 'low-light' | 'statement';
+export type LightLevel = 'low' | 'medium' | 'bright';
+export type WaterNeed = 'low' | 'moderate' | 'high';
+export type Difficulty = 'easy' | 'moderate' | 'fussy';
 
 export interface Product {
   id: string;
+  /** Common name shown on the card and in the cart. */
   name: string;
+  botanicalName: string;
   description: string;
   /** Integer cents; never use floats for money. */
   priceCents: number;
-  category: Category;
+  potSize: string;
+  /** Light levels this plant actually tolerates. Filters match against this, not a single bucket. */
+  lights: LightLevel[];
+  water: WaterNeed;
+  /** True only when ASPCA lists the plant as non-toxic to cats and dogs. */
+  petSafe: boolean;
+  difficulty: Difficulty;
+  matureSize: string;
+  funFact: string;
+  /** Optional corner label. Not every card has one. */
+  badge?: string;
+  statement: boolean;
   image: string;
+  /** Lower numbers lead the catalog. */
+  sort: number;
 }
 
 export interface OrderLine {

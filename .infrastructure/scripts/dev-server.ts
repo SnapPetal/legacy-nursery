@@ -25,6 +25,8 @@ const MIME: Record<string, string> = {
 
 function route(method: string, pathname: string): { handler: Handler; params?: Record<string, string> } | undefined {
   if (method === 'GET' && pathname === '/api/products') return { handler: catalog };
+  const product = /^\/api\/products\/([^/]+)$/.exec(pathname);
+  if (method === 'GET' && product) return { handler: catalog, params: { id: decodeURIComponent(product[1]) } };
   if (method === 'POST' && pathname === '/api/orders') return { handler: orders };
   const m = /^\/api\/orders\/([^/]+)$/.exec(pathname);
   if (method === 'GET' && m) return { handler: orders, params: { id: decodeURIComponent(m[1]) } };

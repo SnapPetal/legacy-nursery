@@ -129,7 +129,7 @@ describe('StorefrontStack', () => {
   });
 
   it('defines the commerce routes', () => {
-    for (const routeKey of ['GET /api/products', 'POST /api/orders', 'GET /api/orders/{id}']) {
+    for (const routeKey of ['GET /api/products', 'GET /api/products/{id}', 'POST /api/orders', 'GET /api/orders/{id}']) {
       template.hasResourceProperties('AWS::ApiGatewayV2::Route', { RouteKey: routeKey });
     }
   });

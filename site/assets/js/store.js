@@ -56,9 +56,9 @@ document.addEventListener('alpine:init', () => {
   Alpine.store('ui', {
     theme: localStorage.getItem(THEME_KEY) || 'sage',
     themes: {
-      sage: { label: 'Sage', dot: '#7c9867' },
-      dusk: { label: 'Dusk', dot: '#5b5d8d' },
-      clay: { label: 'Clay', dot: '#b0603f' }
+      sage: { label: 'Sage', dot: '#1F5A2C' },
+      dusk: { label: 'Dusk', dot: '#9DC486' },
+      clay: { label: 'Clay', dot: '#C46A42' }
     },
     init() {
       document.documentElement.dataset.theme = this.theme;
@@ -103,3 +103,12 @@ document.addEventListener('alpine:init', () => {
 
 // Apply the saved theme before first paint to avoid a flash.
 document.documentElement.dataset.theme = localStorage.getItem(THEME_KEY) || 'sage';
+
+// HTMX swaps in cards and care cards after Alpine's first pass.
+document.addEventListener('htmx:afterSwap', (event) => {
+  if (window.Alpine) Alpine.initTree(event.detail.target);
+  const dialog = document.getElementById('plant-dialog');
+  if (dialog && event.detail.target && event.detail.target.id === 'plant-detail' && !dialog.open) {
+    dialog.showModal();
+  }
+});
