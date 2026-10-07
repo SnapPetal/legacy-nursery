@@ -428,7 +428,9 @@ h1, h2, .why h3 { font-family: var(--ln-serif); font-weight: 560; letter-spacing
   border: none;
   border-radius: 0.95rem;
   min-width: min(320px, 90vw);
+  padding: 0.85rem 1.05rem;
   box-shadow: 0 0.7rem 1.6rem rgb(0 0 0 / 22%);
+  transition: transform 0.28s ease, opacity 0.28s ease;
 }
 .ln-toast .toast-body { display: flex; flex-direction: column; gap: 0.15rem; }
 .ln-toast a { color: #fff; font-weight: 700; }
