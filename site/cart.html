@@ -94,8 +94,9 @@
                       <div class="d-flex gap-2 align-items-center">
                         <button class="btn btn-sm btn-outline-primary" x-on:click="$store.cart.setQty(item.id, item.qty - 1)">−</button>
                         <span class="fw-bold" x-text="item.qty"></span>
-                        <button class="btn btn-sm btn-outline-primary" x-on:click="$store.cart.setQty(item.id, item.qty + 1)">+</button>
+                        <button class="btn btn-sm btn-outline-primary" x-on:click="$store.cart.setQty(item.id, item.qty + 1)" :disabled="item.qty >= $store.cart.maxQty">+</button>
                       </div>
+                      <small x-show="item.qty >= $store.cart.maxQty">Maximum 20 per plant</small>
                     </td>
                     <td class="text-end" x-text="formatUsd(item.qty * item.priceCents)"></td>
                     <td class="text-end">

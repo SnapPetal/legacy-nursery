@@ -165,13 +165,13 @@
   </dialog>
 
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div class="ln-toast" role="status" x-data="{ show: false, name: '' }"
+    <div class="ln-toast" role="status" x-data="{ show: false, name: '', added: false }"
          x-show="show" x-cloak
          x-transition:enter-start="toast-start" x-transition:enter-end="toast-end"
          x-transition:leave-start="toast-end" x-transition:leave-end="toast-start"
-         x-init="$watch('$store.cart.lastAdded', v => { if (!v) return; name = v.name; show = true; clearTimeout($el._hide); $el._hide = setTimeout(() => { show = false }, 3400) })">
+         x-init="$watch('$store.cart.lastAdded', v => { if (!v) return; name = v.name; added = v.added; show = true; clearTimeout($el._hide); $el._hide = setTimeout(() => { show = false }, 3400) })">
       <div class="toast-body">
-        <span><strong x-text="name"></strong> added to cart</span>
+        <span><strong x-text="name"></strong> <span x-text="added ? 'added to cart' : 'has reached the limit of 20 per plant'"></span></span>
         <a href="cart.html">View cart</a>
       </div>
     </div>

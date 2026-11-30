@@ -6,21 +6,37 @@ const CART_KEY = 'legacy-cart-v2';
 const THEME_KEY = 'legacy-theme';
 const FREE_SHIPPING_THRESHOLD_CENTS = 5000;
 const FLAT_SHIPPING_CENTS = 899;
+const MAX_PLANT_QTY = 20;
 
 window.formatUsd = (cents) => `$${(cents / 100).toFixed(2)}`;
 
 document.addEventListener('alpine:init', () => {
   Alpine.store('cart', {
     items: JSON.parse(localStorage.getItem(CART_KEY) || '[]'),
+    maxQty: MAX_PLANT_QTY,
     lastAdded: null,
+    init() {
+      let changed = false;
+      this.items.forEach(item => {
+        if (item.qty > MAX_PLANT_QTY) {
+          item.qty = MAX_PLANT_QTY;
+          changed = true;
+        }
+      });
+      if (changed) this.save();
+    },
     save() {
       localStorage.setItem(CART_KEY, JSON.stringify(this.items));
     },
     add(id, name, priceCents) {
       const found = this.items.find(i => i.id === id);
+      if (found && found.qty >= MAX_PLANT_QTY) {
+        this.lastAdded = { id, name, added: false, at: Date.now() };
+        return;
+      }
       if (found) found.qty++;
       else this.items.push({ id, name, priceCents, qty: 1 });
-      this.lastAdded = { id, name, at: Date.now() };
+      this.lastAdded = { id, name, added: true, at: Date.now() };
       this.save();
     },
     remove(id) {
@@ -31,7 +47,7 @@ document.addEventListener('alpine:init', () => {
       const item = this.items.find(i => i.id === id);
       if (!item) return;
       if (qty <= 0) return this.remove(id);
-      item.qty = Math.min(qty, 20);
+      item.qty = Math.min(qty, MAX_PLANT_QTY);
       this.save();
     },
     clear() {
