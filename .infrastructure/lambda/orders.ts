@@ -107,7 +107,7 @@ export function validateOrderRequest(body: unknown): OrderRequest | { error: str
       return { error: `Delivery ${field} is required` };
     }
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email as string)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((c.email as string).trim())) {
     return { error: 'Enter a valid email address' };
   }
 

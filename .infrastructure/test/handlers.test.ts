@@ -175,4 +175,22 @@ describe('orders', () => {
     assert.ok(!('error' in merged));
     assert.deepEqual(merged.items, [{ id: 'monstera', qty: 3 }]);
   });
+
+  it('accepts and trims emails with leading/trailing whitespace', () => {
+    const result = validateOrderRequest({
+      items: [{ id: 'monstera', qty: 1 }],
+      customer: { ...customer, email: '  jane@example.com  ' },
+    });
+    assert.ok(!('error' in result));
+    assert.equal((result as { customer: { email: string } }).customer.email, 'jane@example.com');
+  });
+
+  it('rejects emails with internal whitespace', () => {
+    const result = validateOrderRequest({
+      items: [{ id: 'monstera', qty: 1 }],
+      customer: { ...customer, email: 'jane doe@example.com' },
+    });
+    assert.ok('error' in result);
+    assert.equal((result as { error: string }).error, 'Enter a valid email address');
+  });
 });
