@@ -165,13 +165,16 @@
   </dialog>
 
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div class="ln-toast" role="status" x-data="{ show: false, name: '' }"
+    <div class="ln-toast" role="status" x-data="{ show: false, name: '', atLimit: false }"
          x-show="show" x-cloak
          x-transition:enter-start="toast-start" x-transition:enter-end="toast-end"
          x-transition:leave-start="toast-end" x-transition:leave-end="toast-start"
-         x-init="$watch('$store.cart.lastAdded', v => { if (!v) return; name = v.name; show = true; clearTimeout($el._hide); $el._hide = setTimeout(() => { show = false }, 3400) })">
+         x-init="
+           $watch('$store.cart.lastAdded', v => { if (!v) return; name = v.name; atLimit = false; show = true; clearTimeout($el._hide); $el._hide = setTimeout(() => { show = false }, 3400) });
+           $watch('$store.cart.limitHit',  v => { if (!v) return; name = v.name; atLimit = true;  show = true; clearTimeout($el._hide); $el._hide = setTimeout(() => { show = false }, 3400) })">
       <div class="toast-body">
-        <span><strong x-text="name"></strong> added to cart</span>
+        <span x-show="!atLimit"><strong x-text="name"></strong> added to cart</span>
+        <span x-show="atLimit">You already have 20 of <strong x-text="name"></strong> in your cart</span>
         <a href="cart.html">View cart</a>
       </div>
     </div>
