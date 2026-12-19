@@ -13,13 +13,21 @@ document.addEventListener('alpine:init', () => {
   Alpine.store('cart', {
     items: JSON.parse(localStorage.getItem(CART_KEY) || '[]'),
     lastAdded: null,
+    limitHit: null,
     save() {
       localStorage.setItem(CART_KEY, JSON.stringify(this.items));
     },
     add(id, name, priceCents) {
       const found = this.items.find(i => i.id === id);
-      if (found) found.qty++;
-      else this.items.push({ id, name, priceCents, qty: 1 });
+      if (found) {
+        if (found.qty >= 20) {
+          this.limitHit = { id, name, at: Date.now() };
+          return;
+        }
+        found.qty++;
+      } else {
+        this.items.push({ id, name, priceCents, qty: 1 });
+      }
       this.lastAdded = { id, name, at: Date.now() };
       this.save();
     },
