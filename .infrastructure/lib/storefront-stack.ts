@@ -47,12 +47,12 @@ export class StorefrontStack extends cdk.Stack {
     // Commerce API: HTTP API -> Lambda
     // ------------------------------------------------------------------
     const fnDefaults: Partial<nodejs.NodejsFunctionProps> = {
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       architecture: lambda.Architecture.ARM_64,
       memorySize: 256,
       timeout: cdk.Duration.seconds(10),
       environment: { TABLE_NAME: table.tableName, NODE_OPTIONS: '--enable-source-maps' },
-      bundling: { minify: true, sourceMap: true, target: 'node22' },
+      bundling: { minify: true, sourceMap: true, target: 'node24' },
     };
 
     const catalogFn = new nodejs.NodejsFunction(this, 'CatalogFunction', {
