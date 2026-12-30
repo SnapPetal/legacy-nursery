@@ -31,7 +31,7 @@ jobs:
       pass_number: ${{ inputs.pass_number }}
       bedrock_model: ${{ inputs.bedrock_model }}
       setup_strategy: "npm"
-      node_version: "22"
+      node_version: "24"
       cache_dependency_path: ".infrastructure/package-lock.json"
       install_command: "npm --prefix .infrastructure ci"
       verify_instructions: "Run `npm run typecheck`, `npm test`, and `npx cdk synth LegacyNurseryStorefront --quiet` from `.infrastructure/` (plus any `site/` checks/tests relevant to the change) and ensure they pass."
